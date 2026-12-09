@@ -17,6 +17,7 @@ Server Fixes:
 --Fixed to limit player-supplied tutorial number to 2 max, and to prevent
   negative tutorial numbers.  Thanks Tarr.
 
+--Tutorial and d-town players can never become ghosts.  Thanks Tarr.
 
 
 

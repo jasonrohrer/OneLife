@@ -3146,7 +3146,7 @@ char *getNextClientMessage( SimpleVector<char> *inBuffer,
 
 
 typedef enum messageType {
-	MOVE,
+    MOVE,
     USE,
     SELF,
     BABY,
@@ -4198,10 +4198,14 @@ double computeAge( LiveObject *inPlayer ) {
 
     if( age >= forceDeathAge ) {
         
-        
+
+        /* d-town, tutorial, etc. players can't be ghost */
         if( ! inPlayer->alreadyCheckedGhostChance &&
             ! inPlayer->ghostDestroyed && 
-            ! inPlayer->isGhost &&
+            ! inPlayer->isGhost
+            &&
+            isPlayerCountable( inPlayer )
+            &&
             SettingsManager::getIntSetting( "allowGhosts", 0 ) &&
             SettingsManager::getDoubleSetting( "ghostChance", 0.0 ) >=
             randSource.getRandomDouble() ) {
