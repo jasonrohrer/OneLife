@@ -547,9 +547,9 @@ function lt_showData( $checkPassword = true ) {
 
 
 function lt_restoreAllTokens() {
-    if( $checkPassword ) {
-        lt_checkPassword( "restore_all_tokens" );
-        }
+    
+    lt_checkPassword( "restore_all_tokens" );
+    
 
     $confirm = lt_requestFilter( "confirm", "/[01]/" );
 

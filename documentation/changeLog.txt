@@ -19,6 +19,9 @@ Server Fixes:
 
 --Tutorial and d-town players can never become ghosts.  Thanks Tarr.
 
+--Fixed bugs in photoServer and lifeTokenServer that skipped password checking
+  for deleting photos and restoring life tokens.  Thanks Connor.
+
 
 
 
