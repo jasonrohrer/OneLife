@@ -9969,6 +9969,17 @@ int processLoggedInPlayer( int inAllowOrForceReconnect,
         inTutorialNumber = 0;
         }
 
+    if( inTutorialNumber < 0 ) {
+        inTutorialNumber = 0;
+        }
+
+    /* cut off at 2, since we never had more than 2 tutorials,
+       and this value is used to space out tutorials, and we
+       don't want the user passing in huge numbers here */
+    if( inTutorialNumber > 2 ) {
+        inTutorialNumber = 2;
+        }
+    
 
     if( inTutorialNumber > 0 ) {
         newObject.isTutorial = true;
