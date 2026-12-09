@@ -22,6 +22,10 @@ Server Fixes:
 --Fixed bugs in photoServer and lifeTokenServer that skipped password checking
   for deleting photos and restoring life tokens.  Thanks Connor.
 
+--Fixed so that a plane with no place to land doesn't crash in the next Eve
+  location (which was allowing d-town residents to fly to populated areas),
+  but instead just crashes 200 tiles in the chosen directions.  Thanks Victor.
+
 
 
 

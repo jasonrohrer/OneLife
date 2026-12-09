@@ -10241,31 +10241,17 @@ GridPos getNextFlightLandingPos( int inCurrentX, int inCurrentY,
         // land at closest, only option
         return closestPos;
         }
+
     
     // got here, no place to land
 
-    // crash them at next Eve location
-    
-    int eveX, eveY;
+    // crash them 200 tiles away in their chosen direction
 
-    SimpleVector<GridPos> otherPeoplePos;
-    
-    getEvePosition( "dummyPlaneCrashEmail@test.com", 0, &eveX, &eveY, 
-                    &otherPeoplePos, false, false );
-    
-    GridPos returnVal = { eveX, eveY };
-    
-    if( inRadiusLimit > 0 &&
-        ( abs( eveX ) >= inRadiusLimit ||
-          abs( eveY ) >= inRadiusLimit ) ) {
-        // even Eve pos is out of bounds
-        // stick them in center
-        returnVal.x = 0;
-        returnVal.y = 0;
-        }
-    
-          
+    GridPos returnVal = { inCurrentX, inCurrentY };
 
+    returnVal.x += inDir.x * 200;
+    returnVal.y += inDir.y * 200;
+    
 
     return returnVal;
     }
