@@ -29297,8 +29297,11 @@ int main( int inNumArgs, const char **inArgs ) {
 
                 nextPlayer->isNew = false;
                 
-                // force this PU to be sent to everyone
-                nextPlayer->updateGlobal = true;
+                // do not force this PU to be sent to everyone: like any
+                // other PU update, it should only reach players within
+                // maxDist (a server-wide position broadcast would allow
+                // global player tracking)
+
                 }
             else if( nextPlayer->isNewCursed ) {
                 // update sent about this new player
