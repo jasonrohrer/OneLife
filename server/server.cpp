@@ -31817,6 +31817,21 @@ int main( int inNumArgs, const char **inArgs ) {
                         continue;
                         }
 
+                    // do not send the position of players that this new
+                    // client cannot see anyway: they would only be hidden
+                    // client-side right away by the PO message below, but
+                    // their coordinates would have reached the client all
+                    // the same (fixes tracking mods reading out-of-range
+                    // coordinates from this first PU message)
+                    if( o->id != nextPlayer->id &&
+                        ! ( nextPlayer->inFlight ||
+                            nextPlayer->vogMode ||
+                            nextPlayer->postVogMode ) &&
+                        intDist( o->xd, o->yd,
+                                 nextPlayer->xd, nextPlayer->yd ) > maxDist ) {
+                        continue;
+                        }
+
                     char oWasForced = o->posForced;
                     
                     if( nextPlayer->inFlight || 
